@@ -1,8 +1,28 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
+</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察，并完成灌溉批签与设备退班交接。首次打开后，可在离线状态下继续填写和保存。</p></header>
 <output id="status" aria-live="polite"></output><section>
+  <h2>灌溉批签（领班）</h2>
+  <p>只确认同一班次、同一渠段已经实际结束（已记录停机时间）的灌溉记录。生成《设备退班交接单》后交设备管理逐台办理退场。</p>
+  <div class="controls">
+    <button id="shift-batch-submit" type="button">批量确认北渠早班灌溉结束</button>
+  </div>
+  <div id="shift-batch-list"></div>
+  <output id="shift-batch-result"></output>
+  <h3>设备退班交接单</h3>
+  <div id="shift-handover"></div>
+</section>
+<section>
+  <h2>设备管理（退场 / 领用）</h2>
+  <p>按交接单逐台办理退场。待补停机时间的设备继续占用；重复恢复退场只取一次结果。</p>
+  <div id="shift-devices"></div>
+</section>
+<section>
+  <h2>重新打开后的核对</h2>
+  <div id="shift-summary"></div>
+</section>
+<section>
   <h2>现场观察</h2>
   <form id="form">
     <label
@@ -29,4 +49,4 @@
   </div>
   <div id="items"></div>
 </section>
-</main><script type="module" src="./main.js"></script></body></html>
+</main><script type="module" src="./shift.js"></script><script type="module" src="./main.js"></script></body></html>

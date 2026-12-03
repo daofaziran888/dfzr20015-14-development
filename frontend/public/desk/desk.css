@@ -151,3 +151,24 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+.pick-row,
+.device-card,
+.handover-row,
+.summary-row {
+  border-top: 1px solid var(--line);
+}
+.pick-label {
+  grid-template-columns: 24px 1fr;
+  align-items: start;
+  font-weight: 400;
+}
+.pick-label input {
+  width: auto;
+  margin-top: 4px;
+}
+.pick-label strong {
+  font-weight: 700;
+}
+.ok-text { color: #166554; }
+.warn-text { color: #9a5a12; }
+.pending-note { color: #9a5a12; font-weight: 600; }
